@@ -181,6 +181,9 @@ jobs:
             dist/SHA256SUMS
             dist/NOTES.md
           if-no-files-found: error
+          # Only the publish job reads this, and the same files end up on the GitHub Release.
+          # Keep it long enough for the release approval and a re-run, not the 90-day default.
+          retention-days: 3
 
   publish:
     needs: verify
